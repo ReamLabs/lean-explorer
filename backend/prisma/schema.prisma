@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Block {
+  id         Int      @id @default(autoincrement())
+  number     Int      @unique
+  hash       String   @unique
+  parentHash String
+  timestamp  DateTime
+  createdAt  DateTime @default(now())
+}
